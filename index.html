@@ -354,12 +354,12 @@ footer .band{padding-block:28px}
   <div>
    <h2 class="ko">실제로 움직이는 화면을 보세요</h2>
    <h2 class="en">Watch it run</h2>
-   <p class="lead ko">고객 등록, 접수, 수선, 픽업 결제, 태그, 랙킹까지 실제 프로그램 화면을 2분으로 담았습니다. 음성은 영어입니다.</p>
-   <p class="lead en">Two minutes on the real program: a new customer, drop-off, alterations, pickup and payment, tags and racking.</p>
+   <p class="lead ko">손님 찾기부터 접수, 수선, 완료일, 태그, 랙킹, 픽업 결제, 리포트까지 실제 프로그램 화면을 1분 반 정도로 담았습니다.</p>
+   <p class="lead en">About a minute and a half on the real program: finding a customer, drop-off, alterations, the ready date, tags, racking, pickup and reports.</p>
    <a class="btn b-yel js-video" href="#video" hidden><span class="ko">전체 사용법 영상 보기</span><span class="en">Watch the full walkthrough</span></a>
    <span class="soon js-soon"><span class="ko">전체 사용법 영상은 곧 올라갑니다</span><span class="en">Full walkthrough video coming soon</span></span>
   </div>
-  <div class="poster"><video src="video/DreamPOS_Short.mp4" poster="img/video_poster.jpg" controls preload="none" playsinline width="1600" height="900"></video></div>
+  <div class="poster"><video data-v="DreamPOS_Intro" src="video/DreamPOS_Intro_ko.mp4" poster="img/video_poster_ko.jpg" controls muted preload="none" playsinline width="1920" height="1080"></video></div>
  </div>
 </section>
 
@@ -529,6 +529,7 @@ function setLang(l){
  try{localStorage.setItem('dp_lang',l)}catch(e){}
  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===l);
  for(const im of document.querySelectorAll('img[data-s]'))im.src='img/'+im.dataset.s+'_'+l+'.png';
+ for(const v of document.querySelectorAll('video[data-v]')){const s='video/'+v.dataset.v+'_'+l+'.mp4';if(!v.src.endsWith(s)){v.pause();v.poster='img/video_poster_'+l+'.jpg';v.src=s}}
 }
 for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
 setLang(root.lang==='en'?'en':'ko');
