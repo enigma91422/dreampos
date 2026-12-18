@@ -516,6 +516,15 @@ const LINKS={
  buy:'',       /* e.g. a Stripe Payment Link */
  video:''      /* e.g. https://youtu.be/xxxx */
 };
+/* always open at the top; in-page links scroll without leaving #name in the address */
+try{history.scrollRestoration='manual'}catch(e){}
+if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+window.scrollTo(0,0);
+addEventListener('load',()=>{if(!location.hash)window.scrollTo(0,0)});
+for(const a of document.querySelectorAll('a[href^="#"]'))a.addEventListener('click',ev=>{
+ const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);
+ if(!t)return;ev.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+});
 const MAIL='mailto:dreampos92@gmail.com?subject=';
 const root=document.documentElement;
 function setLang(l){
