@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<!-- Google tag (Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5Q2B5HV3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="img/dream_mark.svg" type="image/svg+xml">
@@ -542,6 +549,18 @@ for(const a of document.querySelectorAll('a[href^="#"]'))a.addEventListener('cli
  const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);
  if(!t)return;ev.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 });
+/* visit counting: button clicks are sent to Google Analytics as events */
+function track(name,params){try{if(typeof gtag==='function')gtag('event',name,Object.assign({page_language:root.lang},params||{}))}catch(e){}}
+document.addEventListener('click',ev=>{
+ const a=ev.target.closest('a,button');if(!a)return;
+ if(a.classList.contains('js-dl'))track('trial_download_click');
+ else if(a.classList.contains('js-buy'))track('buy_license_click');
+ else if((a.getAttribute('href')||'').startsWith('mailto:'))track('email_click');
+ else if((a.getAttribute('href')||'').startsWith('tel:'))track('phone_click');
+ else if(a.classList.contains('js-video'))track('full_video_click');
+ else if(a.dataset.l)track('language_switch',{to:a.dataset.l});
+},true);
+for(const v of document.querySelectorAll('video'))v.addEventListener('play',()=>track('intro_video_play'),{once:true});
 const MAIL='mailto:dreampos92@gmail.com?subject=';
 const root=document.documentElement;
 function setLang(l){
