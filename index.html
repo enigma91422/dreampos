@@ -101,7 +101,7 @@ header .btn{min-height:40px;padding:0 16px;font-size:14px}
 .vid .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:center}
 .vid .lead{color:#cfe9e6}
 .poster{position:relative;display:block;border-radius:14px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
-.poster img{width:100%}
+.poster img,.poster video{width:100%;height:auto;display:block;background:#000}
 .poster .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,25,24,.25)}
 .poster .play i{width:84px;height:84px;border-radius:50%;background:var(--yel);display:grid;place-items:center}
 .poster .play i::after{content:"";border-left:26px solid #2a2000;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
@@ -354,15 +354,12 @@ footer .band{padding-block:28px}
   <div>
    <h2 class="ko">실제로 움직이는 화면을 보세요</h2>
    <h2 class="en">Watch it run</h2>
-   <p class="lead ko">설정 마법사부터 접수, 결제, 태그, 픽업, 리포트, 하루 마감까지 실제 프로그램 화면 그대로 녹화했습니다.</p>
-   <p class="lead en">Recorded on the real program: the setup wizard, drop-off, payment, tags, pickup, reports and closing for the day.</p>
-   <a class="btn b-yel js-video" href="#video" hidden><span class="ko">영상 보기</span><span class="en">Watch the video</span></a>
-   <span class="soon js-soon"><span class="ko">영상은 곧 올라갑니다</span><span class="en">Video coming soon</span></span>
+   <p class="lead ko">고객 등록, 접수, 수선, 픽업 결제, 태그, 랙킹까지 실제 프로그램 화면을 2분으로 담았습니다. 음성은 영어입니다.</p>
+   <p class="lead en">Two minutes on the real program: a new customer, drop-off, alterations, pickup and payment, tags and racking.</p>
+   <a class="btn b-yel js-video" href="#video" hidden><span class="ko">전체 사용법 영상 보기</span><span class="en">Watch the full walkthrough</span></a>
+   <span class="soon js-soon"><span class="ko">전체 사용법 영상은 곧 올라갑니다</span><span class="en">Full walkthrough video coming soon</span></span>
   </div>
-  <a class="poster js-video-poster" href="#video" aria-label="Video">
-   <img src="img/video_poster.jpg" width="1200" height="675" alt="" loading="lazy">
-   <span class="play"><i></i></span>
-  </a>
+  <div class="poster"><video src="video/DreamPOS_Short.mp4" poster="img/video_poster.jpg" controls preload="none" playsinline width="1600" height="900"></video></div>
  </div>
 </section>
 
@@ -540,7 +537,7 @@ for(const a of document.querySelectorAll('.js-dl'))a.href=dl;
 const buy=LINKS.buy||MAIL+encodeURIComponent('Dream POS license purchase');
 for(const a of document.querySelectorAll('.js-buy'))a.href=buy;
 if(LINKS.video){
- for(const a of document.querySelectorAll('.js-video,.js-video-poster')){a.href=LINKS.video;a.hidden=false}
+ for(const a of document.querySelectorAll('.js-video')){a.href=LINKS.video;a.hidden=false}
  for(const s of document.querySelectorAll('.js-soon'))s.hidden=true;
 }
 }
