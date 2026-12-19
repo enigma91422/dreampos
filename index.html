@@ -366,9 +366,15 @@ footer .band{padding-block:28px}
    <div><h3 class="ko">자동 백업</h3><h3 class="en">Automatic backup</h3>
     <p class="ko">2시간마다, 그리고 종료할 때 검증된 백업을 만듭니다. USB나 외부 폴더에도 사본을 둘 수 있습니다.</p>
     <p class="en">A verified backup every two hours and at closing, with an extra copy to a USB drive or folder if you like.</p></div>
-   <div><h3 class="ko">고객 크레딧과 미수금 문자</h3><h3 class="en">Credit and balance reminders</h3>
-    <p class="ko">매장 크레딧 관리. 잔액이 남은 손님에게 휴대폰 연결이나 Google Voice로 문자를 보냅니다.</p>
-    <p class="en">Store credit, plus text reminders for unpaid balances through Phone Link or Google Voice.</p></div>
+   <div><h3 class="ko">자동 문자와 이메일</h3><h3 class="en">Automatic texts and email</h3>
+    <p class="ko">옷을 랙에 걸면 "준비됐습니다" 알림, 미수금 안내, 영수증 정정 같은 직접 메시지를 매장 안드로이드 폰 번호와 Gmail로 보냅니다. 월 사용료가 없습니다.</p>
+    <p class="en">Ready-for-pickup notices when an order is racked, balance reminders, and direct messages like receipt corrections, sent from the store's Android phone number and Gmail. No monthly fee.</p></div>
+   <div><h3 class="ko">랙 바코드 스티커</h3><h3 class="en">Rack barcode stickers</h3>
+    <p class="ko">Avery 라벨지에 랙 번호 바코드를 인쇄해 붙이고, 랙킹할 때 스캔 한 번으로 랙을 바꿉니다.</p>
+    <p class="en">Print rack-number barcodes on Avery label sheets and switch racks with one scan while racking.</p></div>
+   <div><h3 class="ko">고객 크레딧</h3><h3 class="en">Store credit</h3>
+    <p class="ko">매장 크레딧을 쌓고 쓰며, 누가 승인했는지 기록이 남습니다.</p>
+    <p class="en">Add and use store credit, with a record of who approved each change.</p></div>
    <div><h3 class="ko">6개 화면 언어</h3><h3 class="en">Six screen languages</h3>
     <p class="ko">한국어, English, Español, 简体中文, 繁體中文, 日本語. 영수증과 태그는 영어로 출력됩니다. 한국어 화면에서는 달력에 설날과 추석도 표시됩니다.</p>
     <p class="en">English, 한국어, Español, 简体中文, 繁體中文 and 日本語. Receipts and tags always print in English.</p></div>
@@ -383,10 +389,10 @@ footer .band{padding-block:28px}
    <h2 class="en">Watch it run</h2>
    <p class="lead ko">손님 찾기부터 접수, 수선, 완료일, 태그, 랙킹, 픽업 결제, 리포트까지 실제 프로그램 화면을 1분 반 정도로 담았습니다.</p>
    <p class="lead en">About a minute and a half on the real program: finding a customer, drop-off, alterations, the ready date, tags, racking, pickup and reports.</p>
-   <a class="btn b-yel js-video" href="#video" hidden><span class="ko">전체 사용법 영상 보기</span><span class="en">Watch the full walkthrough</span></a>
-   <span class="soon js-soon"><span class="ko">전체 사용법 영상은 곧 올라갑니다</span><span class="en">Full walkthrough video coming soon</span></span>
+   <a class="btn b-yel js-video ko" href="https://youtu.be/tU9H2QvBAok" target="_blank" rel="noopener">전체 사용법 영상 보기 (7분 45초)</a>
+   <a class="btn b-yel js-video en" href="https://youtu.be/yakL4UzZBfo" target="_blank" rel="noopener">Watch the full walkthrough (7:32)</a>
   </div>
-  <div class="poster"><video data-v="DreamPOS_Intro" src="video/DreamPOS_Intro_ko.mp4" poster="img/video_poster_ko.jpg" controls muted preload="none" playsinline width="1920" height="1080"></video></div>
+  <div class="poster"><video data-v="DreamPOS_Intro" src="video/DreamPOS_Intro_ko.mp4" poster="img/video_poster_ko.jpg" controls preload="none" playsinline width="1920" height="1080"></video></div>
  </div>
 </section>
 
@@ -502,6 +508,8 @@ footer .band{padding-block:28px}
    <div class="dc"><p class="ko">아닙니다. 라이선스는 기간이 끝나지 않으므로 계속 쓰실 수 있습니다. 첫 1년은 업데이트와 이메일·전화 지원이 포함됩니다.</p><p class="en">No. The license doesn't expire, so the program keeps working. Updates and email and phone support are included for the first year.</p></div></details>
   <details><summary><span class="ko">매장이 두 곳이면요?</span><span class="en">I have two stores.</span></summary>
    <div class="dc"><p class="ko">라이선스는 PC 1대 기준이라 매장(PC)마다 하나씩 필요합니다. 각 매장의 데이터는 따로 저장됩니다.</p><p class="en">Each license covers one PC, so each store's PC needs its own. Each store keeps its own data.</p></div></details>
+  <details><summary><span class="ko">문자는 어떻게 보내나요? 법적으로 괜찮나요?</span><span class="en">How are texts sent? Is it legal?</span></summary>
+   <div class="dc"><p class="ko">매장에 둔 안드로이드 폰에 무료 공개 앱 SMS Gateway for Android를 깔면, POS가 같은 Wi-Fi로 그 폰을 통해 매장 번호로 문자를 보냅니다(이 앱은 다른 개발자의 앱이며 Dream POS와 관계가 없습니다). 준비 알림, 영수증 정정, 잔액 안내처럼 손님 본인 주문에 관한 문자용이며, 광고 문자는 미국 법(TCPA)상 손님의 서면 동의가 필요하므로 보내지 마세요. STOP이라고 답한 손님은 '문자 안 받음'으로 표시해 다시 보내지 않습니다. 문자 관련 법과 폰 요금제 약관을 지키는 책임은 매장에 있습니다.</p><p class="en">Install the free open-source app SMS Gateway for Android on a phone kept at the store; the POS sends texts through it over your Wi-Fi, from the store's number. (The app is made by another developer and is not affiliated with Dream POS.) It is meant for messages about the customer's own orders, such as ready notices, receipt corrections and balances. Don't use it for ads: U.S. law (TCPA) requires written consent for marketing texts. Customers who reply STOP can be marked "No texts" so they aren't texted again. The store is responsible for following texting laws and its phone plan's terms.</p></div></details>
   <details><summary><span class="ko">"Windows의 PC 보호" 창이 떠요</span><span class="en">Windows says "Windows protected your PC"</span></summary>
    <div class="dc"><p class="ko">설치 파일을 처음 실행할 때 나올 수 있습니다. 추가 정보를 누른 뒤 실행을 누르세요.</p><p class="en">This can appear the first time you run the installer. Click More info, then Run anyway.</p></div></details>
  </div>
