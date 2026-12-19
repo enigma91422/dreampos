@@ -13,6 +13,7 @@
 <link rel="icon" href="img/dream_mark.svg" type="image/svg+xml">
 <title>Dream POS for Cleaners – 세탁소 POS · Dry Cleaning POS Software</title>
 <meta name="description" content="세탁소 전용 POS 프로그램. 접수, 태그, 수선, 랙킹, 픽업 결제, 리포트. 월 사용료 없이 $399 한 번, 30일 무료 체험. Dry cleaning POS software for Windows: drop-off, tags, alterations, racking, pickup and reports. $399 one-time, 30-day free trial.">
+<link rel="alternate" hreflang="ko" href="https://enigma91422.github.io/dreampos/"><link rel="alternate" hreflang="en" href="https://enigma91422.github.io/dreampos/?l=en"><link rel="alternate" hreflang="es" href="https://enigma91422.github.io/dreampos/es/"><link rel="alternate" hreflang="ja" href="https://enigma91422.github.io/dreampos/ja/"><link rel="alternate" hreflang="zh-Hans" href="https://enigma91422.github.io/dreampos/zh/"><link rel="alternate" hreflang="x-default" href="https://enigma91422.github.io/dreampos/">
 <link rel="canonical" href="https://enigma91422.github.io/dreampos/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dream POS for Cleaners – 세탁소 POS · Dry Cleaning POS">
@@ -38,6 +39,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
 {let l='ko';try{l=localStorage.getItem('dp_lang')||''}catch(e){}
+try{const q=new URLSearchParams(location.search).get('l');if(q==='ko'||q==='en'){l=q;try{localStorage.setItem('dp_lang',q)}catch(e){}}}catch(e){}
 if(l!=='ko'&&l!=='en')l=(navigator.language||'').toLowerCase().startsWith('ko')?'ko':'en';
 document.documentElement.lang=l}
 </script>
@@ -196,6 +198,7 @@ details .dc{padding:0 20px 18px}
 footer{background:#0B3D3B;color:#bcd7d4;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
 footer .band{padding-block:28px}
+.langsel{flex:none;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 13px/1 inherit;min-height:36px;padding:0 8px;cursor:pointer}@media(max-width:980px){.langsel{margin-left:auto}}
 </style>
 
 </head>
@@ -214,10 +217,7 @@ footer .band{padding-block:28px}
    <a href="#faq"><span class="ko">자주 묻는 질문</span><span class="en">FAQ</span></a>
    <a href="#contact"><span class="ko">문의</span><span class="en">Contact</span></a>
   </nav>
-  <div class="lang" role="group" aria-label="Language">
-   <button type="button" id="l-ko" data-l="ko">한국어</button>
-   <button type="button" id="l-en" data-l="en">EN</button>
-  </div>
+  <select class="langsel" aria-label="Language"><option value="ko" selected>한국어</option><option value="en">English</option><option value="es">Español</option><option value="ja">日本語</option><option value="zh">中文</option></select>
   <a class="btn b-teal js-dl" href="#pricing"><span class="ko">무료 체험</span><span class="en">Free trial</span></a>
  </div>
 </header>
@@ -574,11 +574,11 @@ const root=document.documentElement;
 function setLang(l){
  root.lang=l;
  try{localStorage.setItem('dp_lang',l)}catch(e){}
- for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===l);
+ for(const sel of document.querySelectorAll('.langsel'))sel.value=l;
  for(const im of document.querySelectorAll('img[data-s]'))im.src='img/'+im.dataset.s+'_'+l+'.png';
  for(const v of document.querySelectorAll('video[data-v]')){const s='video/'+v.dataset.v+'_'+l+'.mp4';if(!v.src.endsWith(s)){v.pause();v.poster='img/video_poster_'+l+'.jpg';v.src=s}}
 }
-for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
+for(const sel of document.querySelectorAll('.langsel'))sel.addEventListener('change',()=>{const v=sel.value;track('language_switch',{to:v});if(v==='ko'||v==='en'){setLang(v)}else{location.href=v+'/'}});
 setLang(root.lang==='en'?'en':'ko');
 const dl=LINKS.download||MAIL+encodeURIComponent('Dream POS free trial request');
 for(const a of document.querySelectorAll('.js-dl'))a.href=dl;
