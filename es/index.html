@@ -194,6 +194,33 @@ footer{background:#0B3D3B;color:#bcd7d4;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
 footer .band{padding-block:28px}
 .langsel{flex:none;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 13px/1 inherit;min-height:36px;padding:0 8px;cursor:pointer}@media(max-width:980px){.langsel{margin-left:auto}}
+
+/* dlguide: before-install guide */
+#dlguide{border:0;padding:0;border-radius:18px;max-width:660px;width:calc(100% - 32px);max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#dlguide::backdrop{background:rgba(10,30,28,.55)}
+#dlguide .dg-in{padding:22px 22px 18px;overflow:auto;max-height:calc(100dvh - 32px);box-sizing:border-box}
+#dlguide h2{margin:0 0 6px;font-size:22px;line-height:1.3}
+#dlguide .dg-intro{margin:0 0 14px;color:var(--mute)}
+#dlguide ol{list-style:none;margin:0;padding:0;counter-reset:dg}
+#dlguide li{counter-increment:dg;position:relative;padding:0 0 14px 40px}
+#dlguide li::before{content:counter(dg);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+#dlguide li b.dg-h{display:block;font-size:17px;margin-bottom:2px}
+#dlguide li p{margin:0}
+#dlguide .dg-go{display:inline-flex;margin-top:10px;text-decoration:none;font-weight:700}
+#dlguide .dg-shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}
+@media (max-width:560px){#dlguide .dg-shots{grid-template-columns:1fr}}
+#dlguide .dg-cap{font-size:13px;font-weight:700;margin:0 0 4px}
+#dlguide .ss{background:#1c5aa6;color:#fff;border-radius:6px;padding:12px 12px 10px;font:13px/1.35 "Segoe UI",system-ui,sans-serif;min-height:150px;display:flex;flex-direction:column;gap:6px;box-sizing:border-box}
+#dlguide .ss .t{font-size:17px;font-weight:300;line-height:1.2}
+#dlguide .ss .lnk{text-decoration:underline;align-self:flex-start;padding:1px 4px;border-radius:4px}
+#dlguide .ss .row{margin-top:auto;display:flex;gap:6px;justify-content:flex-end}
+#dlguide .ss .bt{border:1px solid #fff;padding:4px 10px;border-radius:2px;white-space:nowrap;font-size:12px}
+#dlguide .ss .hl{outline:3px solid #F2C14E;outline-offset:2px;box-shadow:0 0 0 6px rgba(242,193,78,.35)}
+#dlguide .ss .bt.hl{background:#fff;color:#1c5aa6;font-weight:700}
+#dlguide .dg-ex{font-size:12.5px;color:var(--mute);margin:0 0 4px}
+#dlguide .dg-note{font-size:14px;color:var(--mute);margin:4px 0 12px;padding-left:40px}
+#dlguide .dg-foot{display:flex;justify-content:flex-end;gap:10px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding-top:12px}
+#dlguide .dg-x{background:transparent;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);color:var(--ink);border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
 </style>
 
 </head>
@@ -591,5 +618,41 @@ if(LINKS.video){
 }
 }
 </script>
+
+<!-- dlguide:start -->
+<dialog id="dlguide" aria-labelledby="dg-title">
+ <div class="dg-in">
+  <h2 id="dg-title">Lea esto antes de instalar</h2>
+  <p class="dg-intro">Dream POS es un programa nuevo que todavía no tiene firma de Microsoft, por eso Windows muestra una advertencia la primera vez. Siga estos pasos.</p>
+  <ol>
+   <li><b class="dg-h">Descargue el instalador</b><p>Pulse el botón de abajo para descargar DreamPOS_Setup.exe. Use solo el archivo descargado desde esta página.</p>
+    <a class="btn b-yel dg-go js-dl-go" href="#">Descargar el instalador (DreamPOS_Setup.exe)</a></li>
+   <li><b class="dg-h">Si aparece una ventana azul de advertencia</b><p>Al abrir el archivo, si aparece una ventana como esta, haga clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>.</p>
+    <div class="dg-shots"><div><div><p class="dg-cap">① Clic en Más información</p><div class="ss" aria-hidden="true"><span class="t">Windows protegió su PC</span><span>Microsoft Defender SmartScreen impidió el inicio de una aplicación no reconocida.</span><span class="lnk hl">Más información</span><span class="row"><span class="bt">No ejecutar</span></span></div></div></div><div><div><p class="dg-cap">② Clic en Ejecutar de todas formas</p><div class="ss" aria-hidden="true"><span class="t">Windows protegió su PC</span><span>Microsoft Defender SmartScreen impidió el inicio de una aplicación no reconocida.</span><span>Aplicación: DreamPOS_Setup.exe</span><span class="row"><span class="bt hl">Ejecutar de todas formas</span><span class="bt">No ejecutar</span></span></div></div></div></div>
+    <p class="dg-ex">Ejemplo — la ventana real cambia un poco según la versión de Windows.</p></li>
+   <li><b class="dg-h">Si su antivirus lo bloquea</b><p>Si un antivirus como Norton, McAfee o AVG bloquea o borra el instalador, <b>pause la protección unos 10 minutos</b> o agregue DreamPOS_Setup.exe como <b>excepción (permitido)</b> e instale. <b>Vuelva a activar la protección</b> al terminar.</p></li>
+   <li><b class="dg-h">Si aun así no se instala</b><p>En algunas PC nuevas con Windows 11, el <b>Control inteligente de aplicaciones</b> bloquea las aplicaciones sin firma y no aparece "Ejecutar de todas formas". En ese caso, o ante cualquier otro error, escríbanos o llámenos y le ayudamos enseguida.</p></li>
+  </ol>
+  <p class="dg-note">Se instala solo para su usuario de Windows; no necesita contraseña de administrador.</p>
+  <div class="dg-foot"><button type="button" class="dg-x js-dg-close">Cerrar</button></div>
+ </div>
+</dialog>
+<script>
+{
+const dlg=document.getElementById('dlguide');
+const real='https://github.com/enigma91422/dreampos/releases/latest/download/DreamPOS_Setup.exe';
+for(const a of dlg.querySelectorAll('.js-dl-go'))a.href=real;
+function ga(n){try{if(typeof gtag==='function')gtag('event',n,{page_language:document.documentElement.lang})}catch(e){}}
+document.addEventListener('click',ev=>{
+ const a=ev.target.closest('a.js-dl');if(!a||!dlg.showModal)return;
+ ev.preventDefault();dlg.showModal();ga('install_guide_open');
+});
+dlg.addEventListener('click',ev=>{
+ if(ev.target===dlg||ev.target.closest('.js-dg-close'))dlg.close();
+ if(ev.target.closest('.js-dl-go'))ga('trial_download_go');
+});
+}
+</script>
+<!-- dlguide:end -->
 </body>
 </html>

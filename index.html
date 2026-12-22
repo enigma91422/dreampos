@@ -200,6 +200,33 @@ footer{background:#0B3D3B;color:#bcd7d4;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
 footer .band{padding-block:28px}
 .langsel{flex:none;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 13px/1 inherit;min-height:36px;padding:0 8px;cursor:pointer}@media(max-width:980px){.langsel{margin-left:auto}}
+
+/* dlguide: before-install guide */
+#dlguide{border:0;padding:0;border-radius:18px;max-width:660px;width:calc(100% - 32px);max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#dlguide::backdrop{background:rgba(10,30,28,.55)}
+#dlguide .dg-in{padding:22px 22px 18px;overflow:auto;max-height:calc(100dvh - 32px);box-sizing:border-box}
+#dlguide h2{margin:0 0 6px;font-size:22px;line-height:1.3}
+#dlguide .dg-intro{margin:0 0 14px;color:var(--mute)}
+#dlguide ol{list-style:none;margin:0;padding:0;counter-reset:dg}
+#dlguide li{counter-increment:dg;position:relative;padding:0 0 14px 40px}
+#dlguide li::before{content:counter(dg);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+#dlguide li b.dg-h{display:block;font-size:17px;margin-bottom:2px}
+#dlguide li p{margin:0}
+#dlguide .dg-go{display:inline-flex;margin-top:10px;text-decoration:none;font-weight:700}
+#dlguide .dg-shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}
+@media (max-width:560px){#dlguide .dg-shots{grid-template-columns:1fr}}
+#dlguide .dg-cap{font-size:13px;font-weight:700;margin:0 0 4px}
+#dlguide .ss{background:#1c5aa6;color:#fff;border-radius:6px;padding:12px 12px 10px;font:13px/1.35 "Segoe UI",system-ui,sans-serif;min-height:150px;display:flex;flex-direction:column;gap:6px;box-sizing:border-box}
+#dlguide .ss .t{font-size:17px;font-weight:300;line-height:1.2}
+#dlguide .ss .lnk{text-decoration:underline;align-self:flex-start;padding:1px 4px;border-radius:4px}
+#dlguide .ss .row{margin-top:auto;display:flex;gap:6px;justify-content:flex-end}
+#dlguide .ss .bt{border:1px solid #fff;padding:4px 10px;border-radius:2px;white-space:nowrap;font-size:12px}
+#dlguide .ss .hl{outline:3px solid #F2C14E;outline-offset:2px;box-shadow:0 0 0 6px rgba(242,193,78,.35)}
+#dlguide .ss .bt.hl{background:#fff;color:#1c5aa6;font-weight:700}
+#dlguide .dg-ex{font-size:12.5px;color:var(--mute);margin:0 0 4px}
+#dlguide .dg-note{font-size:14px;color:var(--mute);margin:4px 0 12px;padding-left:40px}
+#dlguide .dg-foot{display:flex;justify-content:flex-end;gap:10px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding-top:12px}
+#dlguide .dg-x{background:transparent;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);color:var(--ink);border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
 </style>
 
 </head>
@@ -598,5 +625,41 @@ if(LINKS.video){
 }
 }
 </script>
+
+<!-- dlguide:start -->
+<dialog id="dlguide" aria-labelledby="dg-title">
+ <div class="dg-in">
+  <h2 id="dg-title"><span class="ko">설치 전에 꼭 읽어 주세요</span><span class="en">Please read before you install</span></h2>
+  <p class="dg-intro"><span class="ko">Dream POS는 아직 마이크로소프트 서명이 없는 새 프로그램이라, 처음 설치할 때 Windows가 경고를 띄웁니다. 아래 순서대로 하시면 됩니다.</span><span class="en">Dream POS is a new app that does not have a Microsoft signature yet, so Windows shows a warning the first time you install it. Here is what to do.</span></p>
+  <ol>
+   <li><b class="dg-h"><span class="ko">설치 파일 받기</span><span class="en">Download the installer</span></b><p><span class="ko">아래 버튼을 눌러 DreamPOS_Setup.exe 를 받습니다. 이 페이지에서 받은 파일만 쓰세요.</span><span class="en">Press the button below to download DreamPOS_Setup.exe. Only use the file you download from this page.</span></p>
+    <a class="btn b-yel dg-go js-dl-go" href="#"><span class="ko">설치 파일 받기 (DreamPOS_Setup.exe)</span><span class="en">Download the installer (DreamPOS_Setup.exe)</span></a></li>
+   <li><b class="dg-h"><span class="ko">파란 경고 창이 뜨면</span><span class="en">If a blue warning appears</span></b><p><span class="ko">받은 파일을 실행했을 때 아래 같은 창이 뜨면 <b>추가 정보</b>를 누르고, 이어서 <b>실행</b>을 누릅니다.</span><span class="en">When you run the file and a window like this appears, click <b>More info</b>, then <b>Run anyway</b>.</span></p>
+    <div class="dg-shots"><div><div class="ko"><p class="dg-cap">① 추가 정보 누르기</p><div class="ss" aria-hidden="true"><span class="t">Windows의 PC 보호</span><span>Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다.</span><span class="lnk hl">추가 정보</span><span class="row"><span class="bt">실행 안 함</span></span></div></div><div class="en"><p class="dg-cap">① Click More info</p><div class="ss" aria-hidden="true"><span class="t">Windows protected your PC</span><span>Microsoft Defender SmartScreen prevented an unrecognized app from starting.</span><span class="lnk hl">More info</span><span class="row"><span class="bt">Don't run</span></span></div></div></div><div><div class="ko"><p class="dg-cap">② 실행 누르기</p><div class="ss" aria-hidden="true"><span class="t">Windows의 PC 보호</span><span>Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다.</span><span>앱: DreamPOS_Setup.exe</span><span class="row"><span class="bt hl">실행</span><span class="bt">실행 안 함</span></span></div></div><div class="en"><p class="dg-cap">② Click Run anyway</p><div class="ss" aria-hidden="true"><span class="t">Windows protected your PC</span><span>Microsoft Defender SmartScreen prevented an unrecognized app from starting.</span><span>App: DreamPOS_Setup.exe</span><span class="row"><span class="bt hl">Run anyway</span><span class="bt">Don't run</span></span></div></div></div></div>
+    <p class="dg-ex"><span class="ko">예시 화면 — 실제 창은 Windows 버전에 따라 조금 다릅니다.</span><span class="en">Example — the real window looks a little different on each version of Windows.</span></p></li>
+   <li><b class="dg-h"><span class="ko">백신 프로그램이 막을 때</span><span class="en">If your antivirus blocks it</span></b><p><span class="ko">Norton, McAfee, AVG 같은 백신이 설치 파일을 막거나 지우면, 백신의 보호 기능을 <b>10분쯤 잠시 멈추거나</b> DreamPOS_Setup.exe 를 <b>예외(허용)</b>에 넣고 설치하세요. 설치가 끝나면 <b>보호 기능을 꼭 다시 켜세요.</b></span><span class="en">If an antivirus such as Norton, McAfee or AVG blocks or removes the installer, <b>pause its protection for about 10 minutes</b> or add DreamPOS_Setup.exe as an <b>exception (allowed)</b>, then install. <b>Turn protection back on</b> when the install is done.</span></p></li>
+   <li><b class="dg-h"><span class="ko">그래도 안 될 때</span><span class="en">If it still won't install</span></b><p><span class="ko">일부 새 Windows 11 PC는 <b>스마트 앱 컨트롤</b>이 서명 없는 앱을 막고 "실행" 버튼이 없습니다. 이때나 다른 오류가 나면 이메일이나 전화 주세요. 바로 도와드립니다.</span><span class="en">On some new Windows 11 PCs, <b>Smart App Control</b> blocks unsigned apps and there is no "Run anyway". In that case, or for any other error, email or call us and we'll help right away.</span></p></li>
+  </ol>
+  <p class="dg-note"><span class="ko">설치는 지금 쓰는 사용자에게만 되고, 관리자 비밀번호는 필요 없습니다.</span><span class="en">It installs for your Windows user only; no administrator password is needed.</span></p>
+  <div class="dg-foot"><button type="button" class="dg-x js-dg-close"><span class="ko">닫기</span><span class="en">Close</span></button></div>
+ </div>
+</dialog>
+<script>
+{
+const dlg=document.getElementById('dlguide');
+const real='https://github.com/enigma91422/dreampos/releases/latest/download/DreamPOS_Setup.exe';
+for(const a of dlg.querySelectorAll('.js-dl-go'))a.href=real;
+function ga(n){try{if(typeof gtag==='function')gtag('event',n,{page_language:document.documentElement.lang})}catch(e){}}
+document.addEventListener('click',ev=>{
+ const a=ev.target.closest('a.js-dl');if(!a||!dlg.showModal)return;
+ ev.preventDefault();dlg.showModal();ga('install_guide_open');
+});
+dlg.addEventListener('click',ev=>{
+ if(ev.target===dlg||ev.target.closest('.js-dg-close'))dlg.close();
+ if(ev.target.closest('.js-dl-go'))ga('trial_download_go');
+});
+}
+</script>
+<!-- dlguide:end -->
 </body>
 </html>

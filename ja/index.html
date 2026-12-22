@@ -194,6 +194,33 @@ footer{background:#0B3D3B;color:#bcd7d4;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
 footer .band{padding-block:28px}
 .langsel{flex:none;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 13px/1 inherit;min-height:36px;padding:0 8px;cursor:pointer}@media(max-width:980px){.langsel{margin-left:auto}}
+
+/* dlguide: before-install guide */
+#dlguide{border:0;padding:0;border-radius:18px;max-width:660px;width:calc(100% - 32px);max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#dlguide::backdrop{background:rgba(10,30,28,.55)}
+#dlguide .dg-in{padding:22px 22px 18px;overflow:auto;max-height:calc(100dvh - 32px);box-sizing:border-box}
+#dlguide h2{margin:0 0 6px;font-size:22px;line-height:1.3}
+#dlguide .dg-intro{margin:0 0 14px;color:var(--mute)}
+#dlguide ol{list-style:none;margin:0;padding:0;counter-reset:dg}
+#dlguide li{counter-increment:dg;position:relative;padding:0 0 14px 40px}
+#dlguide li::before{content:counter(dg);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+#dlguide li b.dg-h{display:block;font-size:17px;margin-bottom:2px}
+#dlguide li p{margin:0}
+#dlguide .dg-go{display:inline-flex;margin-top:10px;text-decoration:none;font-weight:700}
+#dlguide .dg-shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}
+@media (max-width:560px){#dlguide .dg-shots{grid-template-columns:1fr}}
+#dlguide .dg-cap{font-size:13px;font-weight:700;margin:0 0 4px}
+#dlguide .ss{background:#1c5aa6;color:#fff;border-radius:6px;padding:12px 12px 10px;font:13px/1.35 "Segoe UI",system-ui,sans-serif;min-height:150px;display:flex;flex-direction:column;gap:6px;box-sizing:border-box}
+#dlguide .ss .t{font-size:17px;font-weight:300;line-height:1.2}
+#dlguide .ss .lnk{text-decoration:underline;align-self:flex-start;padding:1px 4px;border-radius:4px}
+#dlguide .ss .row{margin-top:auto;display:flex;gap:6px;justify-content:flex-end}
+#dlguide .ss .bt{border:1px solid #fff;padding:4px 10px;border-radius:2px;white-space:nowrap;font-size:12px}
+#dlguide .ss .hl{outline:3px solid #F2C14E;outline-offset:2px;box-shadow:0 0 0 6px rgba(242,193,78,.35)}
+#dlguide .ss .bt.hl{background:#fff;color:#1c5aa6;font-weight:700}
+#dlguide .dg-ex{font-size:12.5px;color:var(--mute);margin:0 0 4px}
+#dlguide .dg-note{font-size:14px;color:var(--mute);margin:4px 0 12px;padding-left:40px}
+#dlguide .dg-foot{display:flex;justify-content:flex-end;gap:10px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding-top:12px}
+#dlguide .dg-x{background:transparent;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);color:var(--ink);border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
 </style>
 
 </head>
@@ -591,5 +618,41 @@ if(LINKS.video){
 }
 }
 </script>
+
+<!-- dlguide:start -->
+<dialog id="dlguide" aria-labelledby="dg-title">
+ <div class="dg-in">
+  <h2 id="dg-title">インストールの前にお読みください</h2>
+  <p class="dg-intro">Dream POS はまだマイクロソフトの署名がない新しいソフトのため、初めてインストールするときに Windows が警告を出します。次の手順で進めてください。</p>
+  <ol>
+   <li><b class="dg-h">インストーラーをダウンロード</b><p>下のボタンで DreamPOS_Setup.exe をダウンロードします。このページからダウンロードしたファイルだけを使ってください。</p>
+    <a class="btn b-yel dg-go js-dl-go" href="#">インストーラーをダウンロード (DreamPOS_Setup.exe)</a></li>
+   <li><b class="dg-h">青い警告画面が出たら</b><p>ファイルを開いて下のような画面が出たら、<b>詳細情報</b>を押し、続けて<b>実行</b>を押します。</p>
+    <div class="dg-shots"><div><div><p class="dg-cap">① 詳細情報を押す</p><div class="ss" aria-hidden="true"><span class="t">Windows によって PC が保護されました</span><span>Microsoft Defender SmartScreen は認識されないアプリの起動を停止しました。</span><span class="lnk hl">詳細情報</span><span class="row"><span class="bt">実行しない</span></span></div></div></div><div><div><p class="dg-cap">② 実行を押す</p><div class="ss" aria-hidden="true"><span class="t">Windows によって PC が保護されました</span><span>Microsoft Defender SmartScreen は認識されないアプリの起動を停止しました。</span><span>アプリ: DreamPOS_Setup.exe</span><span class="row"><span class="bt hl">実行</span><span class="bt">実行しない</span></span></div></div></div></div>
+    <p class="dg-ex">例 — 実際の画面は Windows のバージョンによって少し違います。</p></li>
+   <li><b class="dg-h">ウイルス対策ソフトが止めるとき</b><p>Norton、McAfee、AVG などがインストーラーを止めたり削除したりする場合は、保護機能を<b>10分ほど一時停止</b>するか、DreamPOS_Setup.exe を<b>例外（許可）</b>に追加してからインストールしてください。終わったら<b>必ず保護機能を元に戻してください。</b></p></li>
+   <li><b class="dg-h">それでもインストールできないとき</b><p>一部の新しい Windows 11 PC では、<b>スマート アプリ コントロール</b>が署名のないアプリを止め、「実行」ボタンが出ません。その場合やほかのエラーのときは、メールかお電話でご連絡ください。すぐにお手伝いします。</p></li>
+  </ol>
+  <p class="dg-note">今の Windows ユーザーにだけインストールされ、管理者パスワードはいりません。</p>
+  <div class="dg-foot"><button type="button" class="dg-x js-dg-close">閉じる</button></div>
+ </div>
+</dialog>
+<script>
+{
+const dlg=document.getElementById('dlguide');
+const real='https://github.com/enigma91422/dreampos/releases/latest/download/DreamPOS_Setup.exe';
+for(const a of dlg.querySelectorAll('.js-dl-go'))a.href=real;
+function ga(n){try{if(typeof gtag==='function')gtag('event',n,{page_language:document.documentElement.lang})}catch(e){}}
+document.addEventListener('click',ev=>{
+ const a=ev.target.closest('a.js-dl');if(!a||!dlg.showModal)return;
+ ev.preventDefault();dlg.showModal();ga('install_guide_open');
+});
+dlg.addEventListener('click',ev=>{
+ if(ev.target===dlg||ev.target.closest('.js-dg-close'))dlg.close();
+ if(ev.target.closest('.js-dl-go'))ga('trial_download_go');
+});
+}
+</script>
+<!-- dlguide:end -->
 </body>
 </html>
