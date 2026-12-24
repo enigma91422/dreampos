@@ -2,12 +2,13 @@
 
 <html lang="zh-Hans">
 <head>
-<!-- Google tag (Analytics) -->
-<script async="" src="https://www.googletagmanager.com/gtm.js?id=GTM-5Q2B5HV3"></script>
+<!-- Visit counting. GoatCounter: no cookies, no personal data. Dashboard: https://dreampos4cleaners.goatcounter.com -->
+<script async data-goatcounter="https://dreampos4cleaners.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+<!-- Google Tag Manager (standard loader) -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5Q2B5HV3');
 </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
@@ -557,7 +558,7 @@ for(const a of document.querySelectorAll('a[href^="#"]'))a.addEventListener('cli
  if(!t)return;ev.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 });
 /* visit counting: button clicks are sent to Google Analytics as events */
-function track(name,params){try{if(typeof gtag==='function')gtag('event',name,Object.assign({page_language:root.lang},params||{}))}catch(e){}}
+function track(name,params){const p=Object.assign({page_language:root.lang},params||{});try{window.dataLayer=window.dataLayer||[];dataLayer.push(Object.assign({event:name},p))}catch(e){}try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'event/'+name+(p.to?'-'+p.to:''),title:name+' ('+p.page_language+')',event:true})}catch(e){}}
 document.addEventListener('click',ev=>{
  const a=ev.target.closest('a,button');if(!a)return;
  if(a.classList.contains('js-dl'))track('trial_download_click');
@@ -611,7 +612,7 @@ if(LINKS.video){
 const dlg=document.getElementById('dlguide');
 const real='https://github.com/enigma91422/dreampos/releases/latest/download/DreamPOS_Setup.exe';
 for(const a of dlg.querySelectorAll('.js-dl-go'))a.href=real;
-function ga(n){try{if(typeof gtag==='function')gtag('event',n,{page_language:document.documentElement.lang})}catch(e){}}
+function ga(n){const l=document.documentElement.lang;try{window.dataLayer=window.dataLayer||[];dataLayer.push({event:n,page_language:l})}catch(e){}try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'event/'+n,title:n+' ('+l+')',event:true})}catch(e){}}
 document.addEventListener('click',ev=>{
  const a=ev.target.closest('a.js-dl');if(!a||!dlg.showModal)return;
  ev.preventDefault();dlg.showModal();ga('install_guide_open');
